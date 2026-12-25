@@ -55,7 +55,7 @@ html[data-l=sr] body,html[data-l=ru] body,option[lang=sr],option[lang=ru]{font-f
 #order footer p{margin:6px 0;font-size:14px;color:var(--muted)}
 body{padding-bottom:70px}
 .row .end{display:flex;flex-direction:column;align-items:flex-end;gap:10px}#order .row .del{width:40px;height:40px;padding:0;font-size:20px;color:var(--head)}
-#hod{font:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;white-space:nowrap;cursor:pointer;height:40px;padding:0 10px;margin-inline-start:6px;border-radius:20px;border:1px solid var(--head);background:var(--head);color:var(--bg);vertical-align:middle}#hod:disabled{opacity:.4;cursor:default}
+#hod{font:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;white-space:normal;max-width:112px;line-height:1.1;cursor:pointer;height:40px;padding:0 10px;margin-inline-start:6px;border-radius:20px;border:1px solid var(--head);background:var(--head);color:var(--bg);vertical-align:middle}#hod{font-size:13px;letter-spacing:0}#hod:disabled{opacity:.4;cursor:default}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:4;padding:18px 34px;border-radius:16px;background:var(--head);color:var(--bg);font-size:30px;font-weight:700;letter-spacing:.08em;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}#toast[hidden]{display:none}@media(max-width:420px){#lang{max-width:148px}}
 .rn b{letter-spacing:.08em}.rn small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
 #order .cut .x{width:40px;height:40px;padding:0;font-size:20px;flex:0 0 40px}#order .cut:after{display:none}
@@ -2447,7 +2447,8 @@ function stepper(w,q,label,plus,minus){w.textContent='';if(q){w.append(btn('−'
 function roman(n){return ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n-1]||n}
 function word(l){return t(20,l).toLocaleUpperCase(l)}
 function hodName(n,l){return l==='zh'?'第'+roman(n)+'道':roman(n)+(l==='ja'||l==='ko'?' ':'. ')+word(l)}
-function hodBtn(l){return '+ '+(l==='zh'?'下一道':word(l))}
+var NEXT={"it": "Prossima portata", "de": "Nächster Gang", "en": "Next course", "fr": "Service suivant", "es": "Siguiente turno", "nl": "Volgende gang", "hu": "Következő fogás", "cs": "Další chod", "pl": "Następne danie", "zh": "下一道菜", "ko": "다음 코스", "ja": "次のコース", "sk": "Ďalší chod", "hr": "Idući slijed", "sr": "Наредни след", "ru": "Следующая подача", "sq": "Shërbimi tjetër", "ar": "التقديم التالي", "pt": "Próximo serviço", "is": "Næsti réttur", "sl": "Naslednji hod"};
+function hodBtn(l){return '+ '+NEXT[l]}
 /* move one portion from serving k to serving "to" (-1 = a new first one, plan.length = a new last one) */
 function move(k,i,to){if(to===k||!plan[k]||!plan[k][i])return;bump(plan[k],i,-1);if(to<0){plan.unshift({});to=0}else if(to>=plan.length){plan.push({});to=plan.length-1}bump(plan[to],i,1);done_()}
 var drag=null;

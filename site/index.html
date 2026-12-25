@@ -54,11 +54,12 @@ html[data-l=sr] body,html[data-l=ru] body,option[lang=sr],option[lang=ru]{font-f
 #sum{display:flex;justify-content:space-between;font-size:22px;color:var(--head);font-weight:600}
 #order footer p{margin:6px 0;font-size:14px;color:var(--muted)}
 body{padding-bottom:70px}
+.bar nav a.sp{background:var(--price);border-color:var(--price);color:var(--bg);font-weight:600}.tag{margin:4px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--price)}#sp[hidden],article[hidden]{display:none}
 .acts{display:flex;justify-content:space-between;gap:10px}#done{padding:8px 26px;font-size:19px}#order footer #done{background:var(--head);color:var(--bg);border-color:var(--head)}
-.row .qty{flex-wrap:wrap}#order .row .qty .del{margin-inline-start:8px;font-size:14px;color:var(--muted)}
+.row .qty{flex-wrap:wrap}#order .row .mv{margin-top:6px}#order .row .mv button{font-size:14px;min-height:34px}#order .row button:disabled{opacity:.35;cursor:default}#order .row .qty .del{margin-inline-start:8px;font-size:14px;color:var(--muted)}
 .cut{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0}.cut:before,.cut:after{content:"";flex:1;border-top:3px dashed var(--head)}
-#order .cut button,#order h5 button{padding:4px 12px;font-size:14px;text-transform:none;letter-spacing:normal}
-#order h5 button{float:right;font-weight:400}
+#order .cut button,#order .add button{padding:4px 12px;font-size:14px;text-transform:none;letter-spacing:normal}
+.add{text-align:center;margin:5px 0}#order .add button{border-style:dashed;background:none}.row{border-bottom:0}
 #ticket{position:fixed;inset:0;z-index:9;overflow:auto;background:#777;color:#000;text-align:left;padding:10px}
 #ticket[hidden]{display:none}
 .tbar{display:flex;justify-content:space-between;gap:10px;max-width:794px;margin:0 auto 8px}.tbar button{font:inherit;padding:8px 18px;border:0;border-radius:20px;background:#fff;color:#000;cursor:pointer}
@@ -2404,66 +2405,92 @@ var qrcode = function() {
 </script>
 <script>
 (function(){
-var UI={"sl": ["Dodaj", "Moj izbor", "Skupaj", "po teži, stehtamo", "Počisti", "Zapri", "To ni naročilo. Pokažite seznam natakarju in ga opozorite na alergije.", "Ugodnost za tapas upošteva natakar.", "Juhe", "Predjedi", "Testenine in rižote", "Glavne jedi", "Priloge in solate", "Otroške jedi", "Odstrani", "Postrezi skupaj", "Postrezi ločeno", "Končano", "Nazaj", "Natisni / shrani PDF", "serviranje", "Natakar: skeniraj za naročilo v slovenščini"], "it": ["Aggiungi", "La mia scelta", "Totale", "a peso, si pesa", "Svuota", "Chiudi", "Non è un ordine. Mostrate la lista al cameriere e segnalate le allergie.", "L'offerta tapas è applicata dal cameriere.", "Zuppe", "Antipasti", "Pasta e risotti", "Secondi", "Contorni e insalate", "Bambini", "Rimuovi", "Servire insieme", "Servire separati", "Fatto", "Indietro", "Stampa / salva PDF", "portata", "Cameriere: scansionare per la lista in sloveno"], "de": ["Hinzufügen", "Meine Auswahl", "Summe", "nach Gewicht, wird gewogen", "Leeren", "Schließen", "Dies ist keine Bestellung. Zeigen Sie die Liste dem Kellner und nennen Sie Allergien.", "Das Tapas-Angebot berechnet der Kellner.", "Suppen", "Vorspeisen", "Pasta und Risotto", "Hauptgerichte", "Beilagen und Salate", "Für Kinder", "Entfernen", "Zusammen servieren", "Getrennt servieren", "Fertig", "Zurück", "Drucken / als PDF speichern", "Gang", "Kellner: scannen für die Liste auf Slowenisch"], "en": ["Add", "My selection", "Total", "by weight, to be weighed", "Clear", "Close", "This is not an order yet. Show the list to your waiter and mention any allergies.", "The waiter applies the tapas offer.", "Soups", "Starters", "Pasta and risotto", "Main courses", "Sides and salads", "Kids", "Remove", "Serve together", "Serve separately", "Done", "Back", "Print / save PDF", "serving", "Waiter: scan for the order in Slovenian"], "fr": ["Ajouter", "Ma sélection", "Total", "au poids, à peser", "Vider", "Fermer", "Ceci n'est pas une commande. Montrez la liste au serveur et signalez vos allergies.", "L'offre tapas est appliquée par le serveur.", "Soupes", "Entrées", "Pâtes et risottos", "Plats", "Accompagnements et salades", "Enfants", "Retirer", "Servir ensemble", "Servir séparément", "Terminé", "Retour", "Imprimer / PDF", "service", "Serveur : scanner pour la liste en slovène"], "es": ["Añadir", "Mi selección", "Total", "al peso, se pesa", "Vaciar", "Cerrar", "Esto no es un pedido. Muestre la lista al camarero e indique sus alergias.", "El camarero aplica la oferta de tapas.", "Sopas", "Entrantes", "Pasta y risotto", "Platos principales", "Guarniciones y ensaladas", "Niños", "Quitar", "Servir juntos", "Servir por separado", "Listo", "Volver", "Imprimir / guardar PDF", "turno", "Camarero: escanee para ver la lista en esloveno"], "nl": ["Toevoegen", "Mijn keuze", "Totaal", "op gewicht, wordt gewogen", "Wissen", "Sluiten", "Dit is geen bestelling. Toon de lijst aan de ober en meld allergieën.", "De ober verrekent de tapasaanbieding.", "Soepen", "Voorgerechten", "Pasta en risotto", "Hoofdgerechten", "Bijgerechten en salades", "Kinderen", "Verwijderen", "Samen serveren", "Apart serveren", "Klaar", "Terug", "Afdrukken / PDF", "gang", "Ober: scan voor de lijst in het Sloveens"], "hu": ["Hozzáadás", "Választásom", "Összesen", "súlyra, lemérjük", "Törlés", "Bezárás", "Ez még nem rendelés. Mutassa meg a listát a pincérnek, és jelezze az allergiát.", "A tapas-kedvezményt a pincér számolja el.", "Levesek", "Előételek", "Tészták és rizottók", "Főételek", "Köretek és saláták", "Gyerekeknek", "Eltávolítás", "Egyszerre kérjük", "Külön kérjük", "Kész", "Vissza", "Nyomtatás / PDF", "fogás", "Pincér: olvassa be a szlovén nyelvű listát"], "cs": ["Přidat", "Můj výběr", "Celkem", "na váhu, zvážíme", "Vymazat", "Zavřít", "Toto není objednávka. Ukažte seznam číšníkovi a upozorněte na alergie.", "Nabídku tapas započítá číšník.", "Polévky", "Předkrmy", "Těstoviny a rizota", "Hlavní jídla", "Přílohy a saláty", "Pro děti", "Odebrat", "Podávat spolu", "Podávat zvlášť", "Hotovo", "Zpět", "Tisk / uložit PDF", "chod", "Číšník: naskenujte pro seznam ve slovinštině"], "pl": ["Dodaj", "Mój wybór", "Razem", "na wagę, do zważenia", "Wyczyść", "Zamknij", "To nie jest zamówienie. Pokaż listę kelnerowi i powiedz o alergiach.", "Ofertę tapas naliczy kelner.", "Zupy", "Przystawki", "Makarony i risotto", "Dania główne", "Dodatki i sałatki", "Dla dzieci", "Usuń", "Podać razem", "Podać osobno", "Gotowe", "Wstecz", "Drukuj / zapisz PDF", "danie", "Kelner: zeskanuj, aby zobaczyć listę po słoweńsku"], "zh": ["添加", "我的选择", "合计", "按重量计价,需称重", "清空", "关闭", "这还不是点单。请把清单给服务员看,并告知过敏情况。", "塔帕斯优惠由服务员计算。", "汤", "前菜", "意面和烩饭", "主菜", "配菜和沙拉", "儿童餐", "删除", "一起上菜", "分开上菜", "完成", "返回", "打印 / 保存 PDF", "道菜", "服务员:扫码查看斯洛文尼亚语清单"], "ko": ["담기", "나의 선택", "합계", "무게에 따라 계산", "비우기", "닫기", "아직 주문이 아닙니다. 이 목록을 직원에게 보여 주시고 알레르기를 알려 주세요.", "타파스 할인은 직원이 적용합니다.", "수프", "전채", "파스타와 리소토", "메인 요리", "사이드와 샐러드", "어린이", "삭제", "함께 제공", "따로 제공", "완료", "뒤로", "인쇄 / PDF 저장", "번째 코스", "직원용: 스캔하면 슬로베니아어 목록이 열립니다"], "ja": ["追加", "選んだ料理", "合計", "量り売り", "すべて削除", "閉じる", "これはまだ注文ではありません。この一覧をスタッフに見せ、アレルギーをお伝えください。", "タパスの割引はスタッフが適用します。", "スープ", "前菜", "パスタとリゾット", "メイン料理", "付け合わせとサラダ", "お子様", "削除", "一緒に提供", "別々に提供", "決定", "戻る", "印刷 / PDF保存", "番目の提供", "スタッフ用:スキャンするとスロベニア語で表示"], "sk": ["Pridať", "Môj výber", "Spolu", "na váhu, odvážime", "Vymazať", "Zavrieť", "Toto ešte nie je objednávka. Ukážte zoznam čašníkovi a upozornite na alergie.", "Ponuku tapas započíta čašník.", "Polievky", "Predjedlá", "Cestoviny a rizotá", "Hlavné jedlá", "Prílohy a šaláty", "Pre deti", "Odstrániť", "Podávať spolu", "Podávať zvlášť", "Hotovo", "Späť", "Tlačiť / uložiť PDF", "chod", "Čašník: naskenujte zoznam v slovinčine"], "hr": ["Dodaj", "Moj izbor", "Ukupno", "po težini, važemo", "Obriši", "Zatvori", "Ovo još nije narudžba. Pokažite popis konobaru i upozorite ga na alergije.", "Tapas ponudu obračunava konobar.", "Juhe", "Predjela", "Tjestenine i rižoti", "Glavna jela", "Prilozi i salate", "Za djecu", "Ukloni", "Poslužiti zajedno", "Poslužiti odvojeno", "Gotovo", "Natrag", "Ispis / spremi PDF", "slijed", "Konobar: skenirajte za popis na slovenskom"], "sr": ["Додај", "Мој избор", "Укупно", "по тежини, меримо", "Обриши", "Затвори", "Ово још није наруџбина. Покажите списак конобару и упозорите га на алергије.", "Тапас понуду обрачунава конобар.", "Супе", "Предјела", "Тестенине и рижота", "Главна јела", "Прилози и салате", "За децу", "Уклони", "Послужити заједно", "Послужити одвојено", "Готово", "Назад", "Штампај / сачувај PDF", "слијед", "Конобар: скенирајте за списак на словеначком"], "ru": ["Добавить", "Мой выбор", "Итого", "на вес, взвесим", "Очистить", "Закрыть", "Это ещё не заказ. Покажите список официанту и сообщите об аллергии.", "Скидку на тапас учтёт официант.", "Супы", "Закуски", "Паста и ризотто", "Горячие блюда", "Гарниры и салаты", "Детские блюда", "Убрать", "Подать вместе", "Подать отдельно", "Готово", "Назад", "Печать / сохранить PDF", "подача", "Официанту: отсканируйте, чтобы открыть список на словенском"], "sq": ["Shto", "Zgjedhja ime", "Gjithsej", "sipas peshës, peshohet", "Pastro", "Mbyll", "Kjo nuk është ende porosi. Tregojani listën kamarierit dhe njoftojeni për alergjitë.", "Ofertën e tapas e llogarit kamarieri.", "Supa", "Antipasta", "Makarona dhe rizoto", "Pjata kryesore", "Garnitura dhe sallata", "Për fëmijë", "Hiq", "Shërbeji bashkë", "Shërbeji veç", "Gati", "Kthehu", "Printo / ruaj PDF", "shërbimi", "Kamarier: skanoni për listën në sllovenisht"], "ar": ["أضف", "اختياراتي", "المجموع", "حسب الوزن، يوزن", "مسح", "إغلاق", "هذا ليس طلباً بعد. اعرضوا القائمة على النادل وأخبروه عن أي حساسية.", "يطبق النادل عرض التاباس.", "الحساء", "المقبلات", "المعكرونة والريزوتو", "الأطباق الرئيسية", "الأطباق الجانبية والسلطات", "الأطفال", "حذف", "تقديمها معاً", "تقديمها منفصلة", "تم", "رجوع", "طباعة / حفظ PDF", "التقديم", "للنادل: امسح الرمز لعرض الطلب بالسلوفينية"], "pt": ["Adicionar", "A minha escolha", "Total", "ao peso, será pesado", "Limpar", "Fechar", "Isto ainda não é um pedido. Mostre a lista ao empregado e indique as alergias.", "A oferta de tapas é aplicada pelo empregado.", "Sopas", "Entradas", "Massas e risottos", "Pratos principais", "Acompanhamentos e saladas", "Crianças", "Remover", "Servir juntos", "Servir separados", "Concluído", "Voltar", "Imprimir / guardar PDF", "serviço", "Empregado: ler o código para ver a lista em esloveno"], "is": ["Bæta við", "Mitt val", "Samtals", "eftir vigt, verður vigtað", "Hreinsa", "Loka", "Þetta er ekki enn pöntun. Sýndu þjóninum listann og láttu vita um ofnæmi.", "Þjónninn reiknar tapas-tilboðið.", "Súpur", "Forréttir", "Pasta og risotto", "Aðalréttir", "Meðlæti og salöt", "Fyrir börn", "Fjarlægja", "Bera fram saman", "Bera fram sér", "Tilbúið", "Til baka", "Prenta / vista PDF", "umferð", "Þjónn: skannaðu til að sjá listann á slóvensku"]};
-var arts=[].slice.call(document.querySelectorAll('article')),K='pirat-order',cart={},openB=document.getElementById('open'),box=document.getElementById('order'),list=document.getElementById('list');
-var join={};
-try{var s=JSON.parse(localStorage.getItem(K));if(s&&Date.now()-s.t<6*3600e3){cart=s.c;join=s.j||{}}}catch(e){}
+var UI={"sl": ["Dodaj", "Moj izbor", "Skupaj", "po teži, stehtamo", "Počisti", "Zapri", "To ni naročilo. Pokažite seznam natakarju in ga opozorite na alergije.", "Ugodnost za tapas upošteva natakar.", "Juhe", "Predjedi", "Testenine in rižote", "Glavne jedi", "Priloge in solate", "Otroške jedi", "Odstrani", "Postrezi skupaj", "Postrezi ločeno", "Končano", "Nazaj", "Natisni / shrani PDF", "serviranje", "Natakar: skeniraj za naročilo v slovenščini", "Prej", "Kasneje", "Posebna ponudba", "Razprodano"], "it": ["Aggiungi", "La mia scelta", "Totale", "a peso, si pesa", "Svuota", "Chiudi", "Non è un ordine. Mostrate la lista al cameriere e segnalate le allergie.", "L'offerta tapas è applicata dal cameriere.", "Zuppe", "Antipasti", "Pasta e risotti", "Secondi", "Contorni e insalate", "Bambini", "Rimuovi", "Servire insieme", "Servire separati", "Fatto", "Indietro", "Stampa / salva PDF", "portata", "Cameriere: scansionare per la lista in sloveno", "Prima", "Dopo", "Specialità", "Esaurito"], "de": ["Hinzufügen", "Meine Auswahl", "Summe", "nach Gewicht, wird gewogen", "Leeren", "Schließen", "Dies ist keine Bestellung. Zeigen Sie die Liste dem Kellner und nennen Sie Allergien.", "Das Tapas-Angebot berechnet der Kellner.", "Suppen", "Vorspeisen", "Pasta und Risotto", "Hauptgerichte", "Beilagen und Salate", "Für Kinder", "Entfernen", "Zusammen servieren", "Getrennt servieren", "Fertig", "Zurück", "Drucken / als PDF speichern", "Gang", "Kellner: scannen für die Liste auf Slowenisch", "Früher", "Später", "Spezialitäten", "Ausverkauft"], "en": ["Add", "My selection", "Total", "by weight, to be weighed", "Clear", "Close", "This is not an order yet. Show the list to your waiter and mention any allergies.", "The waiter applies the tapas offer.", "Soups", "Starters", "Pasta and risotto", "Main courses", "Sides and salads", "Kids", "Remove", "Serve together", "Serve separately", "Done", "Back", "Print / save PDF", "serving", "Waiter: scan for the order in Slovenian", "Earlier", "Later", "Specials", "Sold out"], "fr": ["Ajouter", "Ma sélection", "Total", "au poids, à peser", "Vider", "Fermer", "Ceci n'est pas une commande. Montrez la liste au serveur et signalez vos allergies.", "L'offre tapas est appliquée par le serveur.", "Soupes", "Entrées", "Pâtes et risottos", "Plats", "Accompagnements et salades", "Enfants", "Retirer", "Servir ensemble", "Servir séparément", "Terminé", "Retour", "Imprimer / PDF", "service", "Serveur : scanner pour la liste en slovène", "Plus tôt", "Plus tard", "Suggestions", "Épuisé"], "es": ["Añadir", "Mi selección", "Total", "al peso, se pesa", "Vaciar", "Cerrar", "Esto no es un pedido. Muestre la lista al camarero e indique sus alergias.", "El camarero aplica la oferta de tapas.", "Sopas", "Entrantes", "Pasta y risotto", "Platos principales", "Guarniciones y ensaladas", "Niños", "Quitar", "Servir juntos", "Servir por separado", "Listo", "Volver", "Imprimir / guardar PDF", "turno", "Camarero: escanee para ver la lista en esloveno", "Antes", "Después", "Especiales", "Agotado"], "nl": ["Toevoegen", "Mijn keuze", "Totaal", "op gewicht, wordt gewogen", "Wissen", "Sluiten", "Dit is geen bestelling. Toon de lijst aan de ober en meld allergieën.", "De ober verrekent de tapasaanbieding.", "Soepen", "Voorgerechten", "Pasta en risotto", "Hoofdgerechten", "Bijgerechten en salades", "Kinderen", "Verwijderen", "Samen serveren", "Apart serveren", "Klaar", "Terug", "Afdrukken / PDF", "gang", "Ober: scan voor de lijst in het Sloveens", "Eerder", "Later", "Specials", "Uitverkocht"], "hu": ["Hozzáadás", "Választásom", "Összesen", "súlyra, lemérjük", "Törlés", "Bezárás", "Ez még nem rendelés. Mutassa meg a listát a pincérnek, és jelezze az allergiát.", "A tapas-kedvezményt a pincér számolja el.", "Levesek", "Előételek", "Tészták és rizottók", "Főételek", "Köretek és saláták", "Gyerekeknek", "Eltávolítás", "Egyszerre kérjük", "Külön kérjük", "Kész", "Vissza", "Nyomtatás / PDF", "fogás", "Pincér: olvassa be a szlovén nyelvű listát", "Előbb", "Később", "Ajánlatunk", "Elfogyott"], "cs": ["Přidat", "Můj výběr", "Celkem", "na váhu, zvážíme", "Vymazat", "Zavřít", "Toto není objednávka. Ukažte seznam číšníkovi a upozorněte na alergie.", "Nabídku tapas započítá číšník.", "Polévky", "Předkrmy", "Těstoviny a rizota", "Hlavní jídla", "Přílohy a saláty", "Pro děti", "Odebrat", "Podávat spolu", "Podávat zvlášť", "Hotovo", "Zpět", "Tisk / uložit PDF", "chod", "Číšník: naskenujte pro seznam ve slovinštině", "Dříve", "Později", "Speciality", "Vyprodáno"], "pl": ["Dodaj", "Mój wybór", "Razem", "na wagę, do zważenia", "Wyczyść", "Zamknij", "To nie jest zamówienie. Pokaż listę kelnerowi i powiedz o alergiach.", "Ofertę tapas naliczy kelner.", "Zupy", "Przystawki", "Makarony i risotto", "Dania główne", "Dodatki i sałatki", "Dla dzieci", "Usuń", "Podać razem", "Podać osobno", "Gotowe", "Wstecz", "Drukuj / zapisz PDF", "danie", "Kelner: zeskanuj, aby zobaczyć listę po słoweńsku", "Wcześniej", "Później", "Dania dnia", "Wyprzedane"], "zh": ["添加", "我的选择", "合计", "按重量计价,需称重", "清空", "关闭", "这还不是点单。请把清单给服务员看,并告知过敏情况。", "塔帕斯优惠由服务员计算。", "汤", "前菜", "意面和烩饭", "主菜", "配菜和沙拉", "儿童餐", "删除", "一起上菜", "分开上菜", "完成", "返回", "打印 / 保存 PDF", "道菜", "服务员:扫码查看斯洛文尼亚语清单", "提前", "延后", "特别推荐", "已售罄"], "ko": ["담기", "나의 선택", "합계", "무게에 따라 계산", "비우기", "닫기", "아직 주문이 아닙니다. 이 목록을 직원에게 보여 주시고 알레르기를 알려 주세요.", "타파스 할인은 직원이 적용합니다.", "수프", "전채", "파스타와 리소토", "메인 요리", "사이드와 샐러드", "어린이", "삭제", "함께 제공", "따로 제공", "완료", "뒤로", "인쇄 / PDF 저장", "번째 코스", "직원용: 스캔하면 슬로베니아어 목록이 열립니다", "먼저", "나중에", "스페셜", "품절"], "ja": ["追加", "選んだ料理", "合計", "量り売り", "すべて削除", "閉じる", "これはまだ注文ではありません。この一覧をスタッフに見せ、アレルギーをお伝えください。", "タパスの割引はスタッフが適用します。", "スープ", "前菜", "パスタとリゾット", "メイン料理", "付け合わせとサラダ", "お子様", "削除", "一緒に提供", "別々に提供", "決定", "戻る", "印刷 / PDF保存", "番目の提供", "スタッフ用:スキャンするとスロベニア語で表示", "先に", "後で", "本日のおすすめ", "売り切れ"], "sk": ["Pridať", "Môj výber", "Spolu", "na váhu, odvážime", "Vymazať", "Zavrieť", "Toto ešte nie je objednávka. Ukážte zoznam čašníkovi a upozornite na alergie.", "Ponuku tapas započíta čašník.", "Polievky", "Predjedlá", "Cestoviny a rizotá", "Hlavné jedlá", "Prílohy a šaláty", "Pre deti", "Odstrániť", "Podávať spolu", "Podávať zvlášť", "Hotovo", "Späť", "Tlačiť / uložiť PDF", "chod", "Čašník: naskenujte zoznam v slovinčine", "Skôr", "Neskôr", "Špeciality", "Vypredané"], "hr": ["Dodaj", "Moj izbor", "Ukupno", "po težini, važemo", "Obriši", "Zatvori", "Ovo još nije narudžba. Pokažite popis konobaru i upozorite ga na alergije.", "Tapas ponudu obračunava konobar.", "Juhe", "Predjela", "Tjestenine i rižoti", "Glavna jela", "Prilozi i salate", "Za djecu", "Ukloni", "Poslužiti zajedno", "Poslužiti odvojeno", "Gotovo", "Natrag", "Ispis / spremi PDF", "slijed", "Konobar: skenirajte za popis na slovenskom", "Ranije", "Kasnije", "Posebna ponuda", "Rasprodano"], "sr": ["Додај", "Мој избор", "Укупно", "по тежини, меримо", "Обриши", "Затвори", "Ово још није наруџбина. Покажите списак конобару и упозорите га на алергије.", "Тапас понуду обрачунава конобар.", "Супе", "Предјела", "Тестенине и рижота", "Главна јела", "Прилози и салате", "За децу", "Уклони", "Послужити заједно", "Послужити одвојено", "Готово", "Назад", "Штампај / сачувај PDF", "слијед", "Конобар: скенирајте за списак на словеначком", "Раније", "Касније", "Посебна понуда", "Распродато"], "ru": ["Добавить", "Мой выбор", "Итого", "на вес, взвесим", "Очистить", "Закрыть", "Это ещё не заказ. Покажите список официанту и сообщите об аллергии.", "Скидку на тапас учтёт официант.", "Супы", "Закуски", "Паста и ризотто", "Горячие блюда", "Гарниры и салаты", "Детские блюда", "Убрать", "Подать вместе", "Подать отдельно", "Готово", "Назад", "Печать / сохранить PDF", "подача", "Официанту: отсканируйте, чтобы открыть список на словенском", "Раньше", "Позже", "Спецпредложения", "Распродано"], "sq": ["Shto", "Zgjedhja ime", "Gjithsej", "sipas peshës, peshohet", "Pastro", "Mbyll", "Kjo nuk është ende porosi. Tregojani listën kamarierit dhe njoftojeni për alergjitë.", "Ofertën e tapas e llogarit kamarieri.", "Supa", "Antipasta", "Makarona dhe rizoto", "Pjata kryesore", "Garnitura dhe sallata", "Për fëmijë", "Hiq", "Shërbeji bashkë", "Shërbeji veç", "Gati", "Kthehu", "Printo / ruaj PDF", "shërbimi", "Kamarier: skanoni për listën në sllovenisht", "Më herët", "Më vonë", "Specialitete", "E mbaruar"], "ar": ["أضف", "اختياراتي", "المجموع", "حسب الوزن، يوزن", "مسح", "إغلاق", "هذا ليس طلباً بعد. اعرضوا القائمة على النادل وأخبروه عن أي حساسية.", "يطبق النادل عرض التاباس.", "الحساء", "المقبلات", "المعكرونة والريزوتو", "الأطباق الرئيسية", "الأطباق الجانبية والسلطات", "الأطفال", "حذف", "تقديمها معاً", "تقديمها منفصلة", "تم", "رجوع", "طباعة / حفظ PDF", "التقديم", "للنادل: امسح الرمز لعرض الطلب بالسلوفينية", "أبكر", "لاحقاً", "أطباق خاصة", "نفدت الكمية"], "pt": ["Adicionar", "A minha escolha", "Total", "ao peso, será pesado", "Limpar", "Fechar", "Isto ainda não é um pedido. Mostre a lista ao empregado e indique as alergias.", "A oferta de tapas é aplicada pelo empregado.", "Sopas", "Entradas", "Massas e risottos", "Pratos principais", "Acompanhamentos e saladas", "Crianças", "Remover", "Servir juntos", "Servir separados", "Concluído", "Voltar", "Imprimir / guardar PDF", "serviço", "Empregado: ler o código para ver a lista em esloveno", "Antes", "Depois", "Especialidades", "Esgotado"], "is": ["Bæta við", "Mitt val", "Samtals", "eftir vigt, verður vigtað", "Hreinsa", "Loka", "Þetta er ekki enn pöntun. Sýndu þjóninum listann og láttu vita um ofnæmi.", "Þjónninn reiknar tapas-tilboðið.", "Súpur", "Forréttir", "Pasta og risotto", "Aðalréttir", "Meðlæti og salöt", "Fyrir börn", "Fjarlægja", "Bera fram saman", "Bera fram sér", "Tilbúið", "Til baka", "Prenta / vista PDF", "umferð", "Þjónn: skannaðu til að sjá listann á slóvensku", "Fyrr", "Seinna", "Sérréttir", "Uppselt"]};
+var arts=[].slice.call(document.querySelectorAll('article')),K='pirat-order',plan=[],openB=document.getElementById('open'),box=document.getElementById('order'),list=document.getElementById('list');
+try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.p&&Date.now()-s.t<6*3600e3)plan=s.p}catch(e){}
+function course(i){return +arts[i].dataset.c}
+function qtyOf(i){return plan.reduce(function(s,r){return s+(r[i]||0)},0)}
+function order(r){return Object.keys(r).map(Number).sort(function(a,b){return course(a)-course(b)||a-b})}
+function tidy(){plan=plan.filter(function(r){return Object.keys(r).length})}
+function bump(r,i,d){var q=(r[i]||0)+d;if(q>0)r[i]=Math.min(q,99);else delete r[i]}
+/* a newly picked dish joins its course; sides go with the main course; otherwise it gets its own serving in course order */
+function place(i){
+  var k=course(i),has=function(f){return plan.filter(function(r){return Object.keys(r).some(f)})[0]};
+  var r=has(function(x){return +x===+i})||has(function(x){return course(x)===k})||(k===4&&has(function(x){return course(x)===3}))||(k===3&&plan.filter(function(r){return Object.keys(r).every(function(x){return course(x)===4})})[0]);
+  if(!r){r={};var at=0;while(at<plan.length&&course(order(plan[at])[0])<k)at++;plan.splice(at,0,r)}
+  bump(r,i,1)}
 function lang(){return document.documentElement.dataset.l}
 function t(n,l){return UI[l||lang()][n]}
 function eur(c){return (c/100).toFixed(2).replace('.',',')+' €'}
-function save(){try{localStorage.setItem(K,JSON.stringify({t:Date.now(),c:cart,j:join}))}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify({t:Date.now(),p:plan}))}catch(e){}}
+function done_(){tidy();save();draw()}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function change(i,d){var q=(cart[i]||0)+d;if(q>0)cart[i]=Math.min(q,99);else delete cart[i];save();draw()}
-function btn(text,i,d,label){var b=el('button','',text);b.type='button';b.setAttribute('aria-label',label||text);b.onclick=function(){change(i,d)};return b}
-function stepper(w,i,name){w.textContent='';var q=cart[i]||0;if(q){w.append(btn('−',i,-1,'− '+name),el('b','',q),btn('+',i,1,'+ '+name))}else w.append(btn('+ '+t(0),i,1,t(0)+': '+name))}
+function change(i,d){if(d>0)place(i);else for(var k=plan.length-1;k>=0;k--)if(plan[k][i]){bump(plan[k],i,d);break}done_()}
+function btn(text,label,fn){var b=el('button','',text);b.type='button';b.setAttribute('aria-label',label||text);b.onclick=fn;return b}
+function stepper(w,q,label,plus,minus){w.textContent='';if(q){w.append(btn('−','− '+label,minus),el('b','',q),btn('+','+ '+label,plus))}else w.append(btn('+ '+t(0),t(0)+': '+label,plus))}
+/* move one portion to the serving before or after */
+function move(k,i,d){var to=k+d;bump(plan[k],i,-1);if(to<0){plan.unshift({});to=0}else if(to===plan.length)plan.push({});bump(plan[to],i,1);done_()}
 function name(a,l){var s=a.querySelector('h3 span[lang="'+l+'"]');return s.textContent}
-function rounds(c,j){
-  var out=[];
-  for(var k=0;k<6;k++){var here=arts.filter(function(a){return +a.dataset.c===k&&c[a.dataset.i]});if(!here.length)continue;
-    var g={c:k,items:here,n:here.reduce(function(s,a){return s+c[a.dataset.i]},0)};
-    var prev=out.length?out[out.length-1]:null;
-    /* sides come with the main course unless the guest separates them */
-    var together=prev&&(k in j?j[k]:(k===4&&prev.some(function(p){return p.c===3})));
-    if(together)prev.push(g);else out.push([g])}
-  return out}
 /* the finished order: a clean A4 sheet, Slovenian first; the QR opens it on the waiter's phone */
 var tk=document.getElementById('ticket');
-function ticket(c,j,l,scanned){
+function ticket(servings,l,scanned){
   tk.textContent='';var sheet=el('div','a4'),bar=el('div','tbar');
   var back=el('button','',t(18,l));back.type='button';back.onclick=function(){tk.hidden=true;document.body.classList.remove('tk');if(scanned){history.replaceState(null,'',location.pathname);draw()}else document.body.style.overflow='hidden'};
   var pr=el('button','',t(19,l));pr.type='button';pr.onclick=function(){print()};bar.append(back,pr);
   var d=new Date();
   sheet.append(el('h1','','PIRAT'),el('p','when',d.toLocaleDateString('sl-SI')+' · '+d.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'})),el('p','table','Miza: ________'));
   var total=0,kg=false,tap=0,no=0;
-  rounds(c,j).forEach(function(round,k){
+  servings.forEach(function(round,k){
     var sec=el('section');sec.append(el('h2','',(k+1)+'. serviranje'+(l==='sl'?'':'  ·  '+(k+1)+'. '+t(20,l))));
-    round.forEach(function(g){sec.append(el('h3','',t(8+g.c,'sl')));
-      g.items.forEach(function(a){var i=a.dataset.i,q=c[i],line=el('div','tl'),nm=el('div','nm');
-        nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
-        if(+a.dataset.kg){kg=true;nm.append(el('em','','po teži – stehtati'))}else total+=q*a.dataset.p;if(+i<22)tap+=q;
-        line.append(el('span','no',(++no)+'.'),el('strong','',q+'×'),nm,el('span','',+a.dataset.kg?eur(+a.dataset.p)+' / kg':eur(q*a.dataset.p)));sec.append(line)})});
+    var last=null;order(round).forEach(function(i){var a=arts[i],q=round[i];
+      if(course(i)!==last){last=course(i);sec.append(el('h3','',t(8+last,'sl')))}
+      var line=el('div','tl'),nm=el('div','nm');
+      nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
+      if(a.dataset.out)nm.append(el('em','','RAZPRODANO'));else if(+a.dataset.kg){kg=true;nm.append(el('em','','po teži – stehtati'))}else total+=q*a.dataset.p;if((i<22||a.dataset.tapas)&&!a.dataset.out){tap+=q}
+      if(a.dataset.tapas)nm.append(el('em','','tapas'));
+      line.append(el('span','no',(++no)+'.'),el('strong','',q+'×'),nm,el('span','',a.dataset.out?'—':+a.dataset.kg?eur(+a.dataset.p)+' / kg':eur(q*a.dataset.p)));sec.append(line)});
     sheet.append(sec)});
   var sum=el('div','tsum');sum.append(el('span','','Skupaj'+(l==='sl'?'':' / '+t(2,l))),el('span','',eur(total)+(kg?' + kg':'')));sheet.append(sum,el('p','note2','Vrstic za prepisati: '+no));
   if(tap>=3)sheet.append(el('p','note2','Preveri ugodnost za tapas (3 ali 5).'));
   sheet.append(el('p','note2','Alergije: ______________________'));
   if(!scanned){
-    var url=location.href.split('#')[0]+'#o='+Object.keys(c).map(function(i){return i+'.'+c[i]}).join('-')+'~'+Object.keys(j).map(function(k){return k+'.'+(+j[k])}).join('-');
+    var url=location.href.split('#')[0]+'#o='+servings.map(function(r){return order(r).map(function(i){return i+'.'+r[i]}).join('-')}).join('_');
     var qr=qrcode(0,'M');qr.addData(url);qr.make();
     var box2=el('div','qr');box2.dataset.url=url;box2.innerHTML=qr.createSvgTag({cellSize:4,margin:16,scalable:true});
     var cap=el('p','',t(21,'sl'));box2.append(cap);if(l!=='sl')box2.append(el('p','',t(21,l)));sheet.append(box2)}
   tk.append(bar,sheet);tk.hidden=false;tk.scrollTop=0;document.body.classList.add('tk');document.body.style.overflow='hidden';
 }
 function scanned(){
-  var m=location.hash.match(/^#o=([0-9.\-]+)~([0-9.\-]*)$/);if(!m)return;
-  var c={},j={};
-  m[1].split('-').forEach(function(p){p=p.split('.');if(arts[+p[0]]&&+p[1]>0)c[+p[0]]=Math.min(+p[1],99)});
-  if(m[2])m[2].split('-').forEach(function(p){p=p.split('.');j[p[0]]=p[1]==='1'});
-  ticket(c,j,'sl',true);
+  var m=location.hash.match(/^#o=([0-9._-]+)$/);if(!m)return;
+  var got=m[1].split('_').map(function(s){var r={};s.split('-').forEach(function(p){p=p.split('.');if(arts[+p[0]]&&+p[1]>0)r[+p[0]]=Math.min(+p[1],99)});return r}).filter(function(r){return Object.keys(r).length});
+  ticket(got,'sl',true);
 }
+var ready=false,seen='';
+/* daily specials: items with "out":true are hidden from the menu but still readable on an order */
+function specials(data){
+  [].forEach.call(document.querySelectorAll('#sp,a.sp'),function(e){e.remove()});
+  arts.forEach(function(a,i){if(i>=1000)delete arts[i]});
+  var first=document.querySelector('section'),sec=el('section'),h2=el('h2'),chip=el('a','sp'),any=false;sec.id='sp';chip.href='#sp';
+  Object.keys(UI).forEach(function(l){[h2,chip].forEach(function(p){var x=el('span','',UI[l][24]);x.lang=l;p.append(x)})});
+  sec.append(h2);var deal=document.querySelector('p.note');
+  if(data.items.some(function(d){return d.tapas&&!d.out}))sec.append(deal.cloneNode(true));
+  data.items.forEach(function(d){
+    var a=el('article'),h3=el('h3'),sl=el('p','sl',d.names.sl),n=+d.n;sl.lang='sl';
+    a.dataset.i=n;a.dataset.c=d.course;a.dataset.p=Math.round(parseFloat(d.price.replace(',','.'))*100);a.dataset.kg=0;if(d.tapas)a.dataset.tapas=1;if(d.out){a.dataset.out=1;a.hidden=true}else any=true;
+    Object.keys(UI).forEach(function(l){var x=el('span','',d.names[l]||d.names.en||d.names.sl);x.lang=l;h3.append(x)});
+    a.append(h3,sl,el('p','price',d.price+' €'));if(d.tapas)a.append(el('p','tag','Tapas'));a.append(el('div','qty'));arts[n]=a;sec.append(a)});
+  first.parentNode.insertBefore(sec,first);if(!any)sec.hidden=true;else{var nav=document.querySelector('nav');nav.insertBefore(chip,nav.firstChild);nav.scrollLeft=0}
+}
+function load(){
+  var stop=new Promise(function(ok,no){setTimeout(no,4000)});
+  return Promise.race([fetch('specials.json?'+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.text()}),stop])
+    .then(function(txt){if(txt!==seen){specials(JSON.parse(txt));seen=txt;if(ready)draw()}}).catch(function(){})}
 function draw(){
+  if(!ready)return;
+  plan.forEach(function(r){Object.keys(r).forEach(function(i){if(!arts[i])delete r[i]})});tidy();
   document.documentElement.dir=lang()==='ar'?'rtl':'ltr';
   var count=0,total=0,kg=false,tap=0,l=lang();
-  arts.forEach(function(a){var i=a.dataset.i,q=cart[i]||0;stepper(a.querySelector('.qty'),i,name(a,l));if(!q)return;count+=q;if(+a.dataset.kg)kg=true;else total+=q*a.dataset.p;if(+i<22)tap+=q});
+  arts.forEach(function(a){var i=+a.dataset.i,q=qtyOf(i);stepper(a.querySelector('.qty'),q,name(a,l),function(){change(i,1)},function(){change(i,-1)});if(!q)return;count+=q;if(a.dataset.out){}else if(+a.dataset.kg)kg=true;else total+=q*a.dataset.p;if((i<22||a.dataset.tapas)&&!a.dataset.out)tap+=q});
   var money=eur(total)+(kg?' + kg':''),iso='⁦'+money+'⁩';
   openB.hidden=!count;openB.textContent=t(1)+' · '+count+' · '+iso;
   document.getElementById('otitle').textContent=t(1);document.getElementById('close').textContent=t(5);document.getElementById('clear').textContent=t(4);
@@ -2471,31 +2498,41 @@ function draw(){
   var sum=document.getElementById('sum');sum.textContent='';sum.append(el('span','',t(2)+(l==='sl'?'':' / Skupaj')),el('span','',money));
   var y=list.scrollTop;list.textContent='';
   /* courses in serving order: soups, starters, pasta, mains, sides, kids; a line separates servings */
-  rounds(cart,join).forEach(function(round,k){
-    if(k){var line=el('div','cut'),x=el('button','','✕ '+t(15));x.type='button';var c0=round[0].c;x.onclick=function(){join[c0]=true;save();draw()};line.append(x);list.append(line)}
-    round.forEach(function(g,m){
-      var h5=el('h5');h5.append(el('bdi','',t(8+g.c,'sl')));if(l!=='sl')h5.append(' · ',el('bdi','',t(8+g.c)));h5.append(' ',el('bdi','','('+g.n+')'));
-      if(m){var sp=el('button','split',t(16));sp.type='button';sp.onclick=function(){join[g.c]=false;save();draw()};h5.append(sp)}
-      list.append(h5);
-      g.items.forEach(function(a){var i=a.dataset.i,q=cart[i],r=el('div','row'),nm=el('div','nm'),w=el('div','qty');
-        nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
-        if(+a.dataset.kg)nm.append(el('em','',t(3)));stepper(w,i,name(a,l));
-        var del=el('button','del','✕ '+t(14));del.type='button';del.onclick=function(){delete cart[i];save();draw()};w.append(del);nm.append(w);
-        r.append(el('strong','',q+'×'),nm,el('span','pr',+a.dataset.kg?eur(+a.dataset.p)+' / kg':eur(q*a.dataset.p)));list.append(r)})})});
+  function control(cls,text,fn){var w=el('div',cls);w.append(btn(text,text,fn));list.append(w)}
+  plan.forEach(function(round,k){
+    var ids=order(round);
+    if(k)control('cut','✕ '+t(15),function(){ids.forEach(function(i){bump(plan[k-1],i,round[i])});plan.splice(k,1);done_()});
+    var last=null;
+    ids.forEach(function(i,n){
+      if(n)control('add','+ '+t(16),function(){var next={};ids.slice(n).forEach(function(x){next[x]=round[x];delete round[x]});plan.splice(k+1,0,next);done_()});
+      var a=arts[i],c=course(i),q=round[i];
+      if(c!==last){last=c;var sum=ids.reduce(function(s,x){return s+(course(x)===c?round[x]:0)},0);
+        var h5=el('h5');h5.append(el('bdi','',t(8+c,'sl')));if(l!=='sl')h5.append(' · ',el('bdi','',t(8+c)));h5.append(' ',el('bdi','','('+sum+')'));list.append(h5)}
+      var r=el('div','row'),nm=el('div','nm'),w=el('div','qty'),mv=el('div','qty mv');
+      nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
+      if(+a.dataset.kg)nm.append(el('em','',t(3)));if(a.dataset.out)nm.append(el('em','',t(25)));
+      stepper(w,q,name(a,l),function(){bump(round,i,1);done_()},function(){bump(round,i,-1);done_()});
+      if(a.dataset.out)w.lastChild.disabled=true;
+      var del=btn('✕ '+t(14),t(14)+': '+name(a,l),function(){delete round[i];done_()});del.className='del';w.append(del);
+      var up=btn('↑ '+t(22),t(22)+': '+name(a,l),function(){move(k,i,-1)}),down=btn('↓ '+t(23),t(23)+': '+name(a,l),function(){move(k,i,1)});
+      /* nothing to move to when this portion is already alone at that end */
+      var alone=ids.length===1&&q===1;up.disabled=alone&&k===0;down.disabled=alone&&k===plan.length-1;mv.append(up,down);
+      nm.append(w,mv);r.append(el('strong','',q+'×'),nm,el('span','pr',+a.dataset.kg?eur(+a.dataset.p)+' / kg':a.dataset.out?'—':eur(q*a.dataset.p)));list.append(r)})});
   document.getElementById('done').textContent=t(17)+' ✓';
   list.scrollTop=y;
   if(!count)shut();
 }
 function shut(){box.hidden=true;document.body.style.overflow=''}
-document.getElementById('done').onclick=function(){ticket(cart,join,lang(),false)};
+document.getElementById('done').onclick=function(){ticket(plan,lang(),false)};
 addEventListener('hashchange',scanned);
-openB.onclick=function(){box.hidden=false;document.body.style.overflow='hidden';document.getElementById('close').focus()};
+openB.onclick=function(){load();box.hidden=false;document.body.style.overflow='hidden';document.getElementById('close').focus()};
 document.getElementById('close').onclick=shut;
 box.onclick=function(e){if(e.target===box)shut()};
 addEventListener('keydown',function(e){if(e.key==='Escape'&&tk.hidden)shut()});
-document.getElementById('clear').onclick=function(){cart={};join={};save();draw()};
+document.getElementById('clear').onclick=function(){plan=[];done_()};
 document.getElementById('lang').addEventListener('change',draw);
-draw();
-scanned();
+load().then(function(){ready=true;draw();scanned()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+setInterval(function(){if(!document.hidden)load()},60000);
 })();
 </script></body></html>

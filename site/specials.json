@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "n": 1001,
+   "price": "11,00",
+   "course": 1,
+   "tapas": true,
+   "out": false,
+   "names": {
+    "sl": "Marinirani gambari v pomaranči s čilijem (surovi, marinirani)",
+    "it": "Gamberi marinati all’arancia con peperoncino (crudi marinati)",
+    "de": "Marinierte Garnelen in Orange mit Chili (roh mariniert)",
+    "en": "Marinated shrimp in orange with chili (raw, marinated)",
+    "fr": "Crevettes marinées à l’orange et au piment (crues, marinées)",
+    "es": "Gambas marinadas en naranja con chile (crudas, marinadas)",
+    "nl": "Gemarineerde garnalen in sinaasappel met chili (rauw gemarineerd)",
+    "hu": "Narancsban pácolt garnéla chilivel (nyers, pácolt)",
+    "cs": "Marinované krevety v pomeranči s chilli (syrové, marinované)",
+    "pl": "Krewetki marynowane w pomarańczy z chili (surowe, marynowane)",
+    "zh": "香橙辣椒腌虾(生腌)",
+    "ko": "칠리를 곁들인 오렌지 마리네이드 새우 (날것, 마리네이드)",
+    "ja": "エビのオレンジとチリのマリネ(生)",
+    "sk": "Marinované krevety v pomaranči s čili (surové, marinované)",
+    "hr": "Marinirane kozice u naranči s čilijem (sirove, marinirane)",
+    "sr": "Мариниране козице у поморанџи са чилијем (сирове, мариниране)",
+    "ru": "Креветки, маринованные в апельсине с чили (сырые, маринованные)",
+    "sq": "Karkaleca deti të marinuar në portokall me spec djegës (të papjekur, të marinuar)",
+    "ar": "روبيان متبل بالبرتقال والفلفل الحار (نيء متبل)",
+    "pt": "Camarão marinado em laranja com malagueta (cru, marinado)",
+    "is": "Rækjur marineraðar í appelsínu með chili (hráar, marineraðar)"
+   }
+  }
+ ]
+}

@@ -54,6 +54,10 @@ html[data-l=sr] body,html[data-l=ru] body,option[lang=sr],option[lang=ru]{font-f
 #sum{display:flex;justify-content:space-between;font-size:22px;color:var(--head);font-weight:600}
 #order footer p{margin:6px 0;font-size:14px;color:var(--muted)}
 body{padding-bottom:70px}
+.row .end{display:flex;flex-direction:column;align-items:flex-end;gap:10px}#order .row .del{width:40px;height:40px;padding:0;font-size:20px;color:var(--head)}
+#order #hod{margin:10px 16px 0;padding:10px;font-size:22px;font-weight:700;letter-spacing:.12em;background:var(--head);color:var(--bg);border-color:var(--head)}
+.rn b{letter-spacing:.08em}.rn small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+#order .cut .x{width:40px;height:40px;padding:0;font-size:20px;flex:0 0 40px}#order .cut:after{display:none}
 .srv{border:2px solid var(--line);border-radius:12px;padding:0 10px 4px;margin:0}.rn{text-align:center;font-size:30px;font-weight:700;color:var(--head);padding-top:4px;line-height:1.2}
 .srv h5{margin-top:8px!important}.how{margin:12px 0 8px;text-align:center;font-size:15px;color:var(--muted)}
 .srv.new{display:none;border-style:dashed;text-align:center;padding:14px;color:var(--head);margin:8px 0}.dragging .srv.new{display:block}
@@ -110,7 +114,7 @@ for(var i=0;i<w.length;i++){var c=w[i].slice(0,2).toLowerCase();if(L.indexOf(c)>
 var first=pick();document.documentElement.lang=first;document.documentElement.dataset.l=first;M.value=first;spy(true);
 </script><button type="button" id="open" hidden></button>
 <div id="order" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="otitle"><header><h4 id="otitle"></h4><button type="button" id="close"></button></header>
-<div id="list"></div><footer><div id="sum"></div><p id="tapas" hidden></p><p id="hint"></p><div class="acts"><button type="button" id="clear"></button><button type="button" id="done"></button></div></footer></div></div>
+<button type="button" id="hod">+ HOD</button><div id="list"></div><footer><div id="sum"></div><p id="tapas" hidden></p><p id="hint"></p><div class="acts"><button type="button" id="clear"></button><button type="button" id="done"></button></div></footer></div></div>
 <div id="ticket" dir="ltr" hidden></div>
 <script>//---------------------------------------------------------------------
 //
@@ -2418,13 +2422,15 @@ try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.p&&Date.now()-s.t<6*3600e3
 function course(i){return +arts[i].dataset.c}
 function qtyOf(i){return plan.reduce(function(s,r){return s+(r[i]||0)},0)}
 function order(r){return Object.keys(r).map(Number).sort(function(a,b){return course(a)-course(b)||a-b})}
-function tidy(){plan=plan.filter(function(r){return Object.keys(r).length})}
+var blank=new WeakSet();
+function full(r){return Object.keys(r).length>0}
+function tidy(){plan=plan.filter(function(r){if(full(r)){blank.delete(r);return true}return blank.has(r)})}
 function bump(r,i,d){var q=(r[i]||0)+d;if(q>0)r[i]=Math.min(q,99);else delete r[i]}
 /* a newly picked dish joins its course; sides go with the main course; otherwise it gets its own serving in course order */
 function place(i){
   var k=course(i),has=function(f){return plan.filter(function(r){return Object.keys(r).some(f)})[0]};
   var r=has(function(x){return +x===+i})||has(function(x){return course(x)===k})||(k===4&&has(function(x){return course(x)===3}))||(k===3&&plan.filter(function(r){return Object.keys(r).every(function(x){return course(x)===4})})[0]);
-  if(!r){r={};var at=0;while(at<plan.length&&course(order(plan[at])[0])<k)at++;plan.splice(at,0,r)}
+  if(!r){r={};var at=0;while(at<plan.length&&full(plan[at])&&course(order(plan[at])[0])<k)at++;plan.splice(at,0,r)}
   bump(r,i,1)}
 function lang(){return document.documentElement.dataset.l}
 function t(n,l){return UI[l||lang()][n]}
@@ -2464,6 +2470,7 @@ function name(a,l){var s=a.querySelector('h3 span[lang="'+l+'"]');return s.textC
 /* the finished order: a clean A4 sheet, Slovenian first; the QR opens it on the waiter's phone */
 var tk=document.getElementById('ticket');
 function ticket(servings,l,scanned){
+  servings=servings.filter(full);
   tk.textContent='';var sheet=el('div','a4'),bar=el('div','tbar');
   var back=el('button','',t(18,l));back.type='button';back.onclick=function(){tk.hidden=true;document.body.classList.remove('tk');if(scanned){history.replaceState(null,'',location.pathname);draw()}else document.body.style.overflow='hidden'};
   var pr=el('button','',t(19,l));pr.type='button';pr.onclick=function(){print()};bar.append(back,pr);
@@ -2471,7 +2478,7 @@ function ticket(servings,l,scanned){
   sheet.append(el('h1','','PIRAT'),el('p','when',d.toLocaleDateString('sl-SI')+' · '+d.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'})),el('p','table','Miza: ________'));
   var total=0,kg=false,tap=0,no=0;
   servings.forEach(function(round,k){
-    var sec=el('section'),h2=el('h2');h2.append(el('span','rom',roman(k+1)),el('span','',' serviranje'+(l==='sl'?'':' · '+t(20,l))));sec.append(h2);var row=0;
+    var sec=el('section'),h2=el('h2');h2.append(el('span','rom',roman(k+1)+'. HOD'),el('span','',l==='sl'?'':' · '+t(20,l)));sec.append(h2);var row=0;
     order(round).forEach(function(i){var a=arts[i],q=round[i];
       var line=el('div','tl'),nm=el('div','nm');
       nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
@@ -2527,16 +2534,14 @@ function draw(){
   var sum=document.getElementById('sum');sum.textContent='';sum.append(el('span','',t(2)+(l==='sl'?'':' / Skupaj')),el('span','',money));
   var y=list.scrollTop;list.textContent='';
   /* courses in serving order: soups, starters, pasta, mains, sides, kids; a line separates servings */
-  function control(cls,text,fn){var w=el('div',cls);w.append(btn(text,text,fn));list.append(w)}
-  function zone(k){var z=el('div','srv new','+ '+t(16));z.dataset.k=k;list.append(z)}
+  function zone(k){var z=el('div','srv new','+ HOD');z.dataset.k=k;list.append(z)}
   if(plan.length){list.append(el('p','how',t(26)));zone(-1)}
   plan.forEach(function(round,k){
     var ids=order(round),srv=el('div','srv');srv.dataset.k=k;
-    if(k)control('cut','✕ '+t(15),function(){ids.forEach(function(i){bump(plan[k-1],i,round[i])});plan.splice(k,1);done_()});
-    list.append(srv);srv.append(el('div','rn',roman(k+1)));
+    if(k){var line=el('div','cut'),x=btn('✕',t(15),function(){ids.forEach(function(i){bump(plan[k-1],i,round[i])});plan.splice(k,1);done_()});x.className='x';line.append(x);list.append(line)}
+    list.append(srv);var rn=el('div','rn');rn.append(el('b','',roman(k+1)+'. HOD'));if(l!=='sl')rn.append(el('small','',t(20)));srv.append(rn);if(!ids.length)srv.append(el('p','how',t(26)));
     var last=null;
     ids.forEach(function(i,n){
-      if(n){control('add','+ '+t(16),function(){var next={};ids.slice(n).forEach(function(x){next[x]=round[x];delete round[x]});plan.splice(k+1,0,next);done_()});srv.append(list.lastChild)}
       var a=arts[i],c=course(i),q=round[i];
       if(c!==last){last=c;var sum=ids.reduce(function(s,x){return s+(course(x)===c?round[x]:0)},0);
         var h5=el('h5');h5.append(el('bdi','',t(8+c,'sl')));if(l!=='sl')h5.append(' · ',el('bdi','',t(8+c)));h5.append(' ',el('bdi','','('+sum+')'));srv.append(h5)}
@@ -2545,17 +2550,18 @@ function draw(){
       if(+a.dataset.kg)nm.append(el('em','',t(3)));if(a.dataset.out)nm.append(el('em','',t(25)));
       stepper(w,q,name(a,l),function(){bump(round,i,1);done_()},function(){bump(round,i,-1);done_()});
       if(a.dataset.out)w.lastChild.disabled=true;
-      var del=btn('✕ '+t(14),t(14)+': '+name(a,l),function(){delete round[i];done_()});del.className='del';w.append(del);
+      var del=btn('✕',t(14)+': '+name(a,l),function(){delete round[i];done_()});del.className='del';
       var grip=el('button','grip','☰');grip.type='button';grip.setAttribute('aria-label',t(26)+': '+name(a,l));
       grip.onpointerdown=function(e){startDrag(e,k,i,name(a,'sl'))};
       grip.onkeydown=function(e){if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();move(k,i,k+(e.key==='ArrowUp'?-1:1))}};
-      nm.append(w);r.append(grip,el('strong','',q+'×'),nm,el('span','pr',+a.dataset.kg?eur(+a.dataset.p)+' / kg':a.dataset.out?'—':eur(q*a.dataset.p)));srv.append(r)})});
+      nm.append(w);var end=el('div','end');end.append(el('span','pr',+a.dataset.kg?eur(+a.dataset.p)+' / kg':a.dataset.out?'—':eur(q*a.dataset.p)),del);r.append(grip,el('strong','',q+'×'),nm,end);srv.append(r)})});
   if(plan.length)zone(plan.length);
   document.getElementById('done').textContent=t(17)+' ✓';
   list.scrollTop=y;
   if(!count)shut();
 }
 function shut(){box.hidden=true;document.body.style.overflow=''}
+document.getElementById('hod').onclick=function(){var r={};blank.add(r);plan.push(r);done_();list.scrollTop=list.scrollHeight};
 document.getElementById('done').onclick=function(){ticket(plan,lang(),false)};
 addEventListener('hashchange',scanned);
 openB.onclick=function(){load();box.hidden=false;document.body.style.overflow='hidden';document.getElementById('close').focus()};

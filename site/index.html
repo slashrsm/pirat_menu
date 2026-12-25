@@ -66,10 +66,10 @@ body{padding-bottom:70px}
 .a4 h1{margin:0;text-align:center;color:#000;font-size:30px;letter-spacing:.2em}.a4 p{margin:4px 0}.a4 .when{text-align:center}.a4 .table{font-size:22px;margin-top:14px}
 .a4 section{border-top:4px solid #000;margin-top:16px;break-inside:avoid}.a4 h2{margin:8px 0 0;padding:0;color:#000;font-size:21px;text-align:left}.a4 h2:after{display:none}
 .a4 h3{margin:10px 0 0;padding:0;color:#444;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-align:left}
-.tl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #bbb;break-inside:avoid}.tl strong{font-size:24px;min-width:38px}.tl .nm{flex:1}.tl b{display:block;font-size:20px}.tl i,.tl em{display:block;font-size:14px;color:#444}.tl>span{white-space:nowrap}
+.tl{display:flex;gap:10px;padding:10px 0;break-inside:avoid}.tl strong{font-size:24px;min-width:38px}.tl .nm{flex:1}.tl b{display:block;font-size:20px}.tl i,.tl em{display:block;font-size:14px;color:#444}.tl>span{white-space:nowrap}.tl .no{font-size:22px;font-weight:700;min-width:32px;text-align:right}.tl{border-bottom:2px solid #000}.tl b{line-height:1.25}
 .tsum{display:flex;justify-content:space-between;border-top:4px solid #000;margin-top:14px;padding-top:8px;font-size:24px;font-weight:700}.a4 .note2{margin-top:12px;font-size:17px}
 .qr{text-align:center;margin-top:20px;break-inside:avoid}.qr svg{width:190px;height:190px}.qr p{font-size:14px}
-@media print{@page{size:A4;margin:10mm}body.tk>:not(#ticket){display:none!important}body.tk{background:#fff;padding:0;overflow:visible!important}#ticket{position:static;background:#fff;padding:0}.tbar{display:none}.a4{min-height:0;padding:0;max-width:none}}
+@media print{@page{size:A4;margin:10mm}body.tk>:not(#ticket){display:none!important}body.tk{background:#fff;padding:0;overflow:visible!important}#ticket{position:static;background:#fff;padding:0}.tbar{display:none}.a4{min-height:0;padding:0;max-width:none}.tl{padding:5px 0}.qr{margin-top:8px}.qr svg{width:120px;height:120px}.a4 section{margin-top:10px}}
 html[data-l=ar] body,option[lang=ar]{font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
 html[data-l=ar] *{letter-spacing:normal}
 .price,.pr,#sum span+span{direction:ltr;unicode-bidi:isolate}
@@ -2434,16 +2434,16 @@ function ticket(c,j,l,scanned){
   var pr=el('button','',t(19,l));pr.type='button';pr.onclick=function(){print()};bar.append(back,pr);
   var d=new Date();
   sheet.append(el('h1','','PIRAT'),el('p','when',d.toLocaleDateString('sl-SI')+' · '+d.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'})),el('p','table','Miza: ________'));
-  var total=0,kg=false,tap=0;
+  var total=0,kg=false,tap=0,no=0;
   rounds(c,j).forEach(function(round,k){
     var sec=el('section');sec.append(el('h2','',(k+1)+'. serviranje'+(l==='sl'?'':'  ·  '+(k+1)+'. '+t(20,l))));
     round.forEach(function(g){sec.append(el('h3','',t(8+g.c,'sl')));
       g.items.forEach(function(a){var i=a.dataset.i,q=c[i],line=el('div','tl'),nm=el('div','nm');
         nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
         if(+a.dataset.kg){kg=true;nm.append(el('em','','po teži – stehtati'))}else total+=q*a.dataset.p;if(+i<22)tap+=q;
-        line.append(el('strong','',q+'×'),nm,el('span','',+a.dataset.kg?eur(+a.dataset.p)+' / kg':eur(q*a.dataset.p)));sec.append(line)})});
+        line.append(el('span','no',(++no)+'.'),el('strong','',q+'×'),nm,el('span','',+a.dataset.kg?eur(+a.dataset.p)+' / kg':eur(q*a.dataset.p)));sec.append(line)})});
     sheet.append(sec)});
-  var sum=el('div','tsum');sum.append(el('span','','Skupaj'+(l==='sl'?'':' / '+t(2,l))),el('span','',eur(total)+(kg?' + kg':'')));sheet.append(sum);
+  var sum=el('div','tsum');sum.append(el('span','','Skupaj'+(l==='sl'?'':' / '+t(2,l))),el('span','',eur(total)+(kg?' + kg':'')));sheet.append(sum,el('p','note2','Vrstic za prepisati: '+no));
   if(tap>=3)sheet.append(el('p','note2','Preveri ugodnost za tapas (3 ali 5).'));
   sheet.append(el('p','note2','Alergije: ______________________'));
   if(!scanned){

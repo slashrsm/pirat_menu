@@ -59,7 +59,7 @@ header.top{position:relative}#info{position:absolute;inset-inline-start:14px;top
 #help .card{background:var(--bg);color:var(--text);border-radius:16px;padding:18px 20px;max-width:420px;max-height:100%;overflow:auto;text-align:start;box-sizing:border-box}
 #help h4{margin:0 0 6px;font-size:23px;color:var(--head);text-align:center}#help ol{margin:0;padding-inline-start:24px}#help li{margin:12px 0;font-size:18px}
 #help button{display:block;margin:8px auto 0;font:inherit;padding:8px 28px;border-radius:20px;border:0;background:var(--head);color:var(--bg);cursor:pointer}
-.a4 section{--c:#1457a8;-webkit-print-color-adjust:exact;print-color-adjust:exact}.a4 section.c1{--c:#c0262c}.a4 section.c2{--c:#1d7a3a}.a4 section.c3{--c:#a85400}.a4 section.c4{--c:#6b2fa0}
+.a4 section{--c:#1457a8;-webkit-print-color-adjust:exact;print-color-adjust:exact}.a4 section.c1{--c:#6b2fa0}.a4 section.c2{--c:#1d7a3a}.a4 section.c3{--c:#a85400}.a4 section.c4{--c:#0d6e6e}
 .row .end{display:flex;flex-direction:column;align-items:flex-end;gap:10px}#order .row .del{width:40px;height:40px;padding:0;font-size:20px;color:var(--head)}
 #hod{font:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;white-space:normal;max-width:112px;line-height:1.1;cursor:pointer;height:40px;padding:0 10px;margin-inline-start:6px;border-radius:20px;border:1px solid var(--head);background:var(--head);color:var(--bg);vertical-align:middle}#hod{font-size:13px;letter-spacing:0}#hod:disabled{opacity:.4;cursor:default}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:4;padding:18px 34px;border-radius:16px;background:var(--head);color:var(--bg);font-size:30px;font-weight:700;letter-spacing:.08em;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}#toast[hidden]{display:none}@media(max-width:420px){#lang{max-width:148px}}
@@ -88,7 +88,7 @@ header.top{position:relative}#info{position:absolute;inset-inline-start:14px;top
 .tl{display:flex;gap:10px;padding:10px 0;break-inside:avoid}.tl strong{font-size:24px;min-width:38px}.tl .nm{flex:1}.tl b{display:block;font-size:20px}.tl i,.tl em{display:block;font-size:14px;color:#444}.tl>span{white-space:nowrap}.tl .no{font-size:22px;font-weight:700;min-width:32px;text-align:right}.tl{border-bottom:2px solid #000}.tl b{line-height:1.25}
 .tsum{display:flex;justify-content:space-between;border-top:4px solid #000;margin-top:14px;padding-top:8px;font-size:24px;font-weight:700}.a4 .note2{margin-top:12px;font-size:17px}
 .qr{text-align:center;margin-top:20px;break-inside:avoid}.qr svg{width:190px;height:190px}.qr p{font-size:14px}
-.a4 section{border-color:var(--c);overflow:hidden;margin-top:18px}.a4 section:first-child{margin-top:0}.a4 section h2{margin:0 -12px;padding:6px 14px;background:var(--c);color:#fff;font-size:34px;letter-spacing:.06em}.a4 section .tl{border-color:var(--c)}.a4 section .no{color:var(--c)}
+.a4 section{border-color:var(--c);overflow:hidden;margin-top:18px}.a4 section:first-child{margin-top:0}.a4 section h2{margin:0 -12px;padding:6px 14px;background:var(--c);color:#fff;font-size:34px;letter-spacing:.06em}.a4 section .tl{border-color:var(--c)}.a4 section .no{color:#000}.a4 section .tl strong{color:#000}.a4 section .tl strong.many{color:#d10000;font-size:30px}
 @media print{@page{size:A4;margin:10mm}.a4 section h2{font-size:26px}body.tk>:not(#ticket){display:none!important}body.tk{background:#fff;padding:0;overflow:visible!important}#ticket{position:static;background:#fff;padding:0}.tbar{display:none}.a4{min-height:0;padding:0;max-width:none}.tl{padding:5px 0}.qr{margin-top:8px}.qr svg{width:120px;height:120px}.a4 section{margin-top:10px}.a4 h2 .rom{font-size:30px}}
 html[data-l=ar] body,option[lang=ar]{font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
 html[data-l=ar] *{letter-spacing:normal}
@@ -2495,7 +2495,7 @@ function ticket(servings,l,scanned){
       var line=el('div','tl'),nm=el('div','nm');
       nm.append(el('b','',name(a,'sl')));if(l!=='sl'){var gi=el('i','',name(a,l));gi.dir='auto';nm.append(gi)}
       if(a.dataset.out)nm.append(el('em','','RAZPRODANO'));else if(+a.dataset.kg)nm.append(el('em','','po teži – stehtati'));
-      line.append(el('span','no',(++row)+'.'),el('strong','',q+'×'),nm);sec.append(line)});
+      line.append(el('span','no',(++row)+'.'),el('strong',q>1?'many':'',q+'×'),nm);sec.append(line)});
     sheet.append(sec)});
   if(!scanned){
     var url=location.href.split('#')[0]+'#o='+servings.map(function(r){return order(r).map(function(i){return i+'.'+r[i]}).join('-')}).join('_');

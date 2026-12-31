@@ -14,4 +14,4 @@ Set `"out": true` when a dish is sold out: it leaves the menu but still shows as
 The Drinks tab is part of `site/index.html`. Drink lines use ids from 2000 up and form their own group on the order sheet.
 
 ## Tapas packages
-The order list and sheet apply 3 tapas = 33 € and 5 = 53 € automatically (cheapest split). If these prices change, update the script (`deal()` in site/index.html) together with the menu note.
+The order list and sheet apply 3 tapas = 33 € and 5 = 55 € automatically (cheapest split). If these prices change, update the script (`deal()` in site/index.html) together with the menu note.

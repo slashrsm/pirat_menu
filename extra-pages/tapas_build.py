@@ -17,9 +17,8 @@ rounds=[row('Prvi krog|Primo giro|Erste Runde|First round|Premier service|Primer
  row('Tretji krog|Terzo giro|Dritte Runde|Third round|Troisième service|Tercera ronda|Derde ronde|Harmadik kör|Třetí kolo|Trzecia runda|第三轮|세 번째 코스|3巡目|Tretie kolo|Treća runda|Трећа тура|Третья подача|Raundi i tretë|الجولة الثالثة|Terceira ronda|Þriðja umferð')]
 J={4:row('Gratinirane jakobove pokrovače s parmezanom, 4 kosi|Capesante gratinate al parmigiano, 4 pezzi|Gratinierte Jakobsmuscheln mit Parmesan, 4 Stück|Gratinated St. James scallops with parmesan, 4 pieces|Coquilles Saint-Jacques gratinées au parmesan, 4 pièces|Vieiras gratinadas con parmesano, 4 unidades|Gegratineerde sint-jakobsschelpen met parmezaan, 4 stuks|Parmezánnal csőben sült Szent Jakab-kagyló, 4 db|Zapékané svatojakubské mušle s parmazánem, 4 ks|Przegrzebki zapiekane z parmezanem, 4 szt.|帕玛森焗扇贝，4只|파르메산을 올린 가리비 그라탱, 4개|帆立のパルメザングラタン 4個|Zapekané jakubské mušle s parmezánom, 4 ks|Gratinirane Jakobove kapice s parmezanom, 4 komada|Гратиниране Јаковљеве капице са пармезаном, 4 комада|Гребешки гратен с пармезаном, 4 шт.|Fistone St. Jacques të gratinuara me parmezan, 4 copë|أسقلوب سان جاك مغطى بالبارميزان في الفرن، 4 قطع|Vieiras gratinadas com parmesão, 4 unidades|Gratíneraðir hörpudiskar með parmesan, 4 stk.')}
 J[6]=[x.replace('4 kosi','6 kosov').replace('4 komada','6 komada').replace('4 комада','6 комада').replace('4 copë','6 copë').replace('4','6') for x in J[4]]
-free=row('gratis|in omaggio|gratis|free|offert|gratis|gratis|ajándék|zdarma|gratis|免费|무료|無料|zadarmo|gratis|гратис|бесплатно|falas|مجانًا|grátis|frítt')
-names['G']=[f'{d} – {f}' for d,f in zip(names[19],free)]
-names['C']=[f'{d} – {f}' for d,f in zip(names[20],free)]
+names['G']=names[19]
+names['C']=names[20]
 out=[f'<h2>{spans(title)}</h2>']
 for n,price,rs in MENUS:
     head=[people[k].format(n=n) if not (n==4 and l in four) else four[l] for k,l in enumerate(L)]

@@ -53,9 +53,10 @@ def layout(c,lang,k,draw):
     if draw: c.setStrokeColor(gold); c.setLineWidth(1.4); c.line(M,y,W-M,y)
     y-=5*k
     # tapas: four people | six people
-    y=para(ts[0][1],M,y,full,'B',17,gold,1,4)
+    y=para(ts[0][1],M,y,full,'B',17,gold,1,1)
+    y=para(ts[1][1],M,y,full,'I',10,align=1,after=5)
     groups=[]
-    for x in ts[1:]:
+    for x in ts[2:]:
         if x[0]=='h2': groups.append([x])
         else: groups[-1].append(x)
     ys=[]
@@ -70,7 +71,7 @@ def layout(c,lang,k,draw):
 QR=27*mm; LIMIT=12*mm+QR+3*mm
 def qr(c,lang):
     M=13*mm; gap=7*mm; col=(W-2*M-gap)/2
-    cap={'sl':('Sladice','Rok Set Tapas Experience','Več jezikov – skenirajte kodo'),'en':('Desserts','Rok Set Tapas Experience','More languages – scan the code')}[lang]
+    cap={'sl':('Sladice','Pirate’s Ultimate Tapas','Več jezikov – skenirajte kodo'),'en':('Desserts','Pirate’s Ultimate Tapas','More languages – scan the code')}[lang]
     for x,name,title,url in ((M,'deserti',cap[0],'piratpiran.si/desserts'),(M+col+gap,'tapas',cap[1],'piratpiran.si/tapas')):
         c.drawImage(f'/mnt/user-data/outputs/Pirat_QR_{name}.png',x,11*mm,QR,QR)
         c.setFillColor(black)

@@ -8,7 +8,8 @@ for i,body in re.findall(r'<article data-i="(\d+)"[^>]*>(.*?)</article>',menu,re
     got=dict(re.findall(r'<span lang="(\w+)">(.*?)</span>',h3)); names[int(i)]=[html.unescape(got[l]) for l in L]
 def row(s):
     p=s.split('|'); assert len(p)==21,(len(p),p[0]); return p
-title=['Rok Set Tapas Experience']*21
+title=['Pirate’s Ultimate Tapas Experience']*21
+fixed=row('(Fiksni meni – menjava jedi ni mogoča)|(Menù fisso – non è possibile sostituire i piatti)|(Festes Menü – Gerichte können nicht ausgetauscht werden)|(Set menu – no substitutions)|(Menu fixe – aucun changement de plat possible)|(Menú cerrado – no se pueden cambiar los platos)|(Vast menu – gerechten kunnen niet worden gewisseld)|(Fix menü – az ételek nem cserélhetők)|(Pevné menu – jídla nelze měnit)|(Menu stałe – nie można zamieniać dań)|（固定套餐，菜品不可更换）|(세트 메뉴 – 메뉴 변경 불가)|（セットメニュー・料理の変更はできません）|(Pevné menu – jedlá nie je možné meniť)|(Fiksni meni – zamjena jela nije moguća)|(Фиксни мени – замена јела није могућа)|(Фиксированное меню – замена блюд невозможна)|(Menu fikse – pjatat nuk mund të ndërrohen)|(قائمة ثابتة – لا يمكن تبديل الأطباق)|(Menu fixo – não é possível trocar pratos)|(Fastur matseðill – ekki hægt að skipta út réttum)')
 people=row('Za {n} oseb|Per {n} persone|Für {n} Personen|For {n} people|Pour {n} personnes|Para {n} personas|Voor {n} personen|{n} fő részére|Pro {n} osob|Dla {n} osób|{n}人份|{n}인용|{n}名様用|Pre {n} osôb|Za {n} osoba|За {n} особа|На {n} человек|Për {n} persona|لـ {n} أشخاص|Para {n} pessoas|Fyrir {n} manns')
 four={'sl':'Za 4 osebe','cs':'Pro 4 osoby','pl':'Dla 4 osób','sk':'Pre 4 osoby','hr':'Za 4 osobe','sr':'За 4 особе','ru':'На 4 человека'}
 rounds=[row('Prvi krog|Primo giro|Erste Runde|First round|Premier service|Primera ronda|Eerste ronde|Első kör|První kolo|Pierwsza runda|第一轮|첫 번째 코스|1巡目|Prvé kolo|Prva runda|Прва тура|Первая подача|Raundi i parë|الجولة الأولى|Primeira ronda|Fyrsta umferð'),
@@ -18,7 +19,7 @@ J={4:row('Gratinirane jakobove pokrovače s parmezanom, 4 kosi|Capesante gratina
 J[6]=[x.replace('4 kosi','6 kosov').replace('4 komada','6 komada').replace('4 комада','6 комада').replace('4 copë','6 copë').replace('4','6') for x in J[4]]
 names['G']=names[19]
 names['C']=names[20]
-out=[f'<h2>{spans(title)}</h2>']
+out=[f'<h2>{spans(title)}</h2><p class="note">{spans(fixed)}</p>']
 for n,price,rs in MENUS:
     head=[people[k].format(n=n) if not (n==4 and l in four) else four[l] for k,l in enumerate(L)]
     out.append(f'<section class="deg"><h2>{spans(head)}</h2><p class="price big">{price},00 €</p>')
@@ -29,4 +30,4 @@ for n,price,rs in MENUS:
             t=J[n] if i=='J' else names[i]
             out.append(f'<article><h3>{spans(t)}</h3><p class="sl" lang="sl">{html.escape(t[0],quote=False)}</p></article>')
     out.append('</section>')
-write('tapas',shell('Pirat Piran – Rok Set Tapas Experience',out,'<style>h4{margin:24px 0 14px;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--price)}article{margin-bottom:16px}.big{font-size:24px}.deg{margin-top:36px;border-top:1px solid var(--line)}</style>'))
+write('tapas',shell('Pirat Piran – Pirate’s Ultimate Tapas Experience',out,'<style>h4{margin:24px 0 14px;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--price)}article{margin-bottom:16px}.big{font-size:24px}.deg{margin-top:36px;border-top:1px solid var(--line)}</style>'))

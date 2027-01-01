@@ -8,7 +8,7 @@ for i,body in re.findall(r'<article data-i="(\d+)"[^>]*>(.*?)</article>',menu,re
     got=dict(re.findall(r'<span lang="(\w+)">(.*?)</span>',h3)); names[int(i)]=[html.unescape(got[l]) for l in L]
 def row(s):
     p=s.split('|'); assert len(p)==21,(len(p),p[0]); return p
-title=row('Tapas degustacija|Degustazione di tapas|Tapas-Verkostung|Tapas tasting|Dégustation de tapas|Degustación de tapas|Tapasproeverij|Tapas kóstoló|Degustace tapas|Degustacja tapas|小食品鉴套餐|타파스 테이스팅|タパス食べ比べコース|Degustácia tapas|Degustacija tapasa|Дегустација тапаса|Дегустация тапас|Degustim tapas|تذوق التاباس|Degustação de tapas|Tapas-smökkun')
+title=['Rok Set Tapas Experience']*21
 people=row('Za {n} oseb|Per {n} persone|Für {n} Personen|For {n} people|Pour {n} personnes|Para {n} personas|Voor {n} personen|{n} fő részére|Pro {n} osob|Dla {n} osób|{n}人份|{n}인용|{n}名様用|Pre {n} osôb|Za {n} osoba|За {n} особа|На {n} человек|Për {n} persona|لـ {n} أشخاص|Para {n} pessoas|Fyrir {n} manns')
 four={'sl':'Za 4 osebe','cs':'Pro 4 osoby','pl':'Dla 4 osób','sk':'Pre 4 osoby','hr':'Za 4 osobe','sr':'За 4 особе','ru':'На 4 человека'}
 rounds=[row('Prvi krog|Primo giro|Erste Runde|First round|Premier service|Primera ronda|Eerste ronde|Első kör|První kolo|Pierwsza runda|第一轮|첫 번째 코스|1巡目|Prvé kolo|Prva runda|Прва тура|Первая подача|Raundi i parë|الجولة الأولى|Primeira ronda|Fyrsta umferð'),
@@ -29,4 +29,4 @@ for n,price,rs in MENUS:
             t=J[n] if i=='J' else names[i]
             out.append(f'<article><h3>{spans(t)}</h3><p class="sl" lang="sl">{html.escape(t[0],quote=False)}</p></article>')
     out.append('</section>')
-write('tapas',shell('Pirat Piran – Tapas degustacija · Tasting',out,'<style>h4{margin:24px 0 14px;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--price)}article{margin-bottom:16px}.big{font-size:24px}.deg{margin-top:36px;border-top:1px solid var(--line)}</style>'))
+write('tapas',shell('Pirat Piran – Rok Set Tapas Experience',out,'<style>h4{margin:24px 0 14px;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:var(--price)}article{margin-bottom:16px}.big{font-size:24px}.deg{margin-top:36px;border-top:1px solid var(--line)}</style>'))

@@ -70,7 +70,7 @@ def layout(c,lang,k,draw):
 QR=27*mm; LIMIT=12*mm+QR+3*mm
 def qr(c,lang):
     M=13*mm; gap=7*mm; col=(W-2*M-gap)/2
-    cap={'sl':('Sladice v več jezikih','Tapas degustacija v več jezikih','Skenirajte kodo'),'en':('Desserts in more languages','Tapas tasting in more languages','Scan the code')}[lang]
+    cap={'sl':('Sladice','Rok Set Tapas Experience','Več jezikov – skenirajte kodo'),'en':('Desserts','Rok Set Tapas Experience','More languages – scan the code')}[lang]
     for x,name,title,url in ((M,'deserti',cap[0],'piratpiran.si/desserts'),(M+col+gap,'tapas',cap[1],'piratpiran.si/tapas')):
         c.drawImage(f'/mnt/user-data/outputs/Pirat_QR_{name}.png',x,11*mm,QR,QR)
         c.setFillColor(black)

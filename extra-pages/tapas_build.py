@@ -1,7 +1,7 @@
 # Tapas tasting page (piratpiran.si/tapas): python3 tapas_build.py <repo>
 # Dish names come from the menu page, so they match it. Edit MENUS to change the dishes.
 from common import *
-MENUS=[(4,132,[[2,0,11,13],[4,5,8,12,'G'],[83,10,'J',6]]),(6,198,[[2,0,1,10,11,13],[4,15,9,5,8,12,'G'],[83,3,82,'J',6,7]])]
+MENUS=[(4,132,[[2,0,11,13],[4,5,8,12,'G'],[83,10,'J',6]]),(6,198,[[2,0,1,10,11,13,'C'],[4,15,9,5,8,12,'G'],[83,3,82,'J',6,7]])]
 names={}
 for i,body in re.findall(r'<article data-i="(\d+)"[^>]*>(.*?)</article>',menu,re.S):
     h3=re.search(r'<h3[^>]*>(.*?)</h3>',body,re.S).group(1)
@@ -19,12 +19,13 @@ J={4:row('Gratinirane jakobove pokrovače s parmezanom, 4 kosi|Capesante gratina
 J[6]=[x.replace('4 kosi','6 kosov').replace('4 komada','6 komada').replace('4 комада','6 комада').replace('4 copë','6 copë').replace('4','6') for x in J[4]]
 free=row('gratis|in omaggio|gratis|free|offert|gratis|gratis|ajándék|zdarma|gratis|免费|무료|無料|zadarmo|gratis|гратис|бесплатно|falas|مجانًا|grátis|frítt')
 names['G']=[f'{d} – {f}' for d,f in zip(names[19],free)]
+names['C']=[f'{d} – {f}' for d,f in zip(names[20],free)]
 out=[f'<h2>{spans(title)}</h2>']
 for n,price,rs in MENUS:
     head=[people[k].format(n=n) if not (n==4 and l in four) else four[l] for k,l in enumerate(L)]
     out.append(f'<section class="deg"><h2>{spans(head)}</h2><p class="price big">{price},00 €</p><p class="note">{spans(per)}</p>')
     for title_,ids in zip(rounds,rs):
-        assert len(ids)==n+('G' in ids)
+        assert len(ids)==n+('G' in ids)+('C' in ids)
         out.append(f'<h4>{spans(title_)}</h4>')
         for i in ids:
             t=J[n] if i=='J' else names[i]

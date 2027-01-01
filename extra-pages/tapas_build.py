@@ -22,7 +22,7 @@ names['C']=names[20]
 out=[f'<h2>{spans(title)}</h2><p class="note">{spans(fixed)}</p>']
 for n,price,rs in MENUS:
     head=[people[k].format(n=n) if not (n==4 and l in four) else four[l] for k,l in enumerate(L)]
-    out.append(f'<section class="deg"><h2>{spans(head)}</h2><p class="price big">{price},00 €</p>')
+    out.append(f'<section class="deg"><h2>{spans([title[0]+" – "+h for h in head])}</h2><p class="price big">{price},00 €</p>')
     for title_,ids in zip(rounds,rs):
         assert len(ids)==n+('G' in ids)+('C' in ids)
         out.append(f'<h4>{spans(title_)}</h4>')

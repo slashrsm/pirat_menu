@@ -53,7 +53,6 @@ def layout(c,lang,k,draw):
     if draw: c.setStrokeColor(gold); c.setLineWidth(1.4); c.line(M,y,W-M,y)
     y-=5*k
     # tapas: four people | six people
-    y=para(ts[0][1],M,y,full,'B',17,gold,1,1)
     y=para(ts[1][1],M,y,full,'I',10,align=1,after=5)
     groups=[]
     for x in ts[2:]:
@@ -61,7 +60,9 @@ def layout(c,lang,k,draw):
         else: groups[-1].append(x)
     ys=[]
     for x0,g,price in zip((M,M+col+gap),groups,('132,00 €','198,00 €')):
-        yy=para(f'{g[0][1]} · {price}',x0,y,col,'B',13,after=1)
+        n4=4 if price.startswith('132') else 6
+        yy=para(f"Pirate’s Ultimate Tapas Experience {'za' if lang=='sl' else 'for'} {n4}",x0,y,col,'B',12.5,gold,after=1)
+        yy=para(price,x0,yy,col,'B',12,after=1)
         n=0
         for tag,t,_ in g[1:]:
             if tag=='h4': yy=para(t,x0,yy-3*k,col,'B',11,gold,after=1.5)

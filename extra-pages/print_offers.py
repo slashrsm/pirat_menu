@@ -61,9 +61,8 @@ def layout(c,lang,k,draw):
     ys=[]
     for x0,g,price in zip((M,M+col+gap),groups,('132,00 €','198,00 €')):
         yy=para(f'{g[0][1]} · {price}',x0,y,col,'B',13,after=1)
-        yy=para(g[1][1],x0,yy,col,'I',9.5,after=2)
         n=0
-        for tag,t,_ in g[2:]:
+        for tag,t,_ in g[1:]:
             if tag=='h4': yy=para(t,x0,yy-3*k,col,'B',11,gold,after=1.5)
             elif tag=='article': n+=1; yy=para(f'{n}. {t}',x0,yy,col,'R',10.5,after=1.2)
         ys.append(yy)

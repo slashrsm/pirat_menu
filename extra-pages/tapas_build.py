@@ -11,7 +11,6 @@ def row(s):
 title=row('Tapas degustacija|Degustazione di tapas|Tapas-Verkostung|Tapas tasting|Dégustation de tapas|Degustación de tapas|Tapasproeverij|Tapas kóstoló|Degustace tapas|Degustacja tapas|小食品鉴套餐|타파스 테이스팅|タパス食べ比べコース|Degustácia tapas|Degustacija tapasa|Дегустација тапаса|Дегустация тапас|Degustim tapas|تذوق التاباس|Degustação de tapas|Tapas-smökkun')
 people=row('Za {n} oseb|Per {n} persone|Für {n} Personen|For {n} people|Pour {n} personnes|Para {n} personas|Voor {n} personen|{n} fő részére|Pro {n} osob|Dla {n} osób|{n}人份|{n}인용|{n}名様用|Pre {n} osôb|Za {n} osoba|За {n} особа|На {n} человек|Për {n} persona|لـ {n} أشخاص|Para {n} pessoas|Fyrir {n} manns')
 four={'sl':'Za 4 osebe','cs':'Pro 4 osoby','pl':'Dla 4 osób','sk':'Pre 4 osoby','hr':'Za 4 osobe','sr':'За 4 особе','ru':'На 4 человека'}
-per=row('33 € na osebo|33 € a persona|33 € pro Person|33 € per person|33 € par personne|33 € por persona|33 € per persoon|33 € fejenként|33 € na osobu|33 € za osobę|每人33 €|1인당 33 €|お一人様33 €|33 € na osobu|33 € po osobi|33 € по особи|33 € с человека|33 € për person|33 € للشخص|33 € por pessoa|33 € á mann')
 rounds=[row('Prvi krog|Primo giro|Erste Runde|First round|Premier service|Primera ronda|Eerste ronde|Első kör|První kolo|Pierwsza runda|第一轮|첫 번째 코스|1巡目|Prvé kolo|Prva runda|Прва тура|Первая подача|Raundi i parë|الجولة الأولى|Primeira ronda|Fyrsta umferð'),
  row('Drugi krog|Secondo giro|Zweite Runde|Second round|Deuxième service|Segunda ronda|Tweede ronde|Második kör|Druhé kolo|Druga runda|第二轮|두 번째 코스|2巡目|Druhé kolo|Druga runda|Друга тура|Вторая подача|Raundi i dytë|الجولة الثانية|Segunda ronda|Önnur umferð'),
  row('Tretji krog|Terzo giro|Dritte Runde|Third round|Troisième service|Tercera ronda|Derde ronde|Harmadik kör|Třetí kolo|Trzecia runda|第三轮|세 번째 코스|3巡目|Tretie kolo|Treća runda|Трећа тура|Третья подача|Raundi i tretë|الجولة الثالثة|Terceira ronda|Þriðja umferð')]
@@ -22,7 +21,7 @@ names['C']=names[20]
 out=[f'<h2>{spans(title)}</h2>']
 for n,price,rs in MENUS:
     head=[people[k].format(n=n) if not (n==4 and l in four) else four[l] for k,l in enumerate(L)]
-    out.append(f'<section class="deg"><h2>{spans(head)}</h2><p class="price big">{price},00 €</p><p class="note">{spans(per)}</p>')
+    out.append(f'<section class="deg"><h2>{spans(head)}</h2><p class="price big">{price},00 €</p>')
     for title_,ids in zip(rounds,rs):
         assert len(ids)==n+('G' in ids)+('C' in ids)
         out.append(f'<h4>{spans(title_)}</h4>')
